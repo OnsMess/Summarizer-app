@@ -1,38 +1,162 @@
+/* ===== Background video ===== */
+#bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 110vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -1;
+  background-color: black;
+}
+
+/* ===== Main container ===== */
 .App {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  padding-top: 10vh;
+}
+
+/* ===== Title ===== */
+h1 {
+  font-size: 3.5rem;
+  color: black;
+  margin-bottom: 2rem;
+  font-weight: bold;
+}
+
+/* ===== Choice box container ===== */
+.choice-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.choice-box {
+  padding: 0.6rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 2px solid #ccc;
+  background-color: #f5f5f5;
+  color: #333;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.choice-box:hover {
+  background-color: #e8e8e8;
+}
+
+.choice-box.active {
+  background-color: #1375de;
+  color: #fff;
+  border-color: #1375de;
+  font-weight: 600;
+}
+
+/* ===== File upload button ===== */
+.custom-upload {
+  background-color: black;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+/* ===== URL input ===== */
+.url-input {
+  padding: 0.75rem;
+  width: 320px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+/* ===== Video preview container ===== */
+.preview-container {
+  margin-top: 40px;          /* extra space from top content */
+  display: flex;             /* enable flexbox */
+  justify-content: center;   /* center horizontally */
+  align-items: center;       /* center vertically within available space */
+  flex-direction: column;    /* stack video and any buttons vertically */
+  min-height: 400px;         /* ensure enough vertical space */
+  width: 100%;
+}
+
+/* ===== Summary video output ===== */
+.summary-video {
+  max-width: 90%;            /* don't overflow horizontally */
+  max-height: 60vh;          /* scale height to fit screen */
+  border: 3px solid #000;    /* optional border for visibility */
+  border-radius: 8px;        /* rounded corners */
+  background-color: #000;    /* fallback background */
+  display: block;            /* ensure video behaves as block element */
+  margin: 0 auto;            /* center horizontally if needed */
+}
+/* ===== Summarize button ===== */
+.summarize-btn {
+  margin-top: 1.5rem;
+  padding: 1rem 3rem;
+  font-size: 1.25rem;
+  border-radius: 8px;
+  border: none;
+  background-color: gray;
+  color: white;
+  cursor: not-allowed;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.summarize-btn.active {
+  background-color: black;
+  cursor: pointer;
+}
+
+.summarize-btn.active:hover {
+  transform: scale(1.05);
+}
+
+/* ===== Progress bar ===== */
+.progress-container {
+  width: 50%;
+  margin: 20px auto;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.progress-bar {
+  width: 100%;
+  height: 14px;
+  background-color: #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 5px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.progress-bar-fill {
+  height: 100%;
+  background-color: #4caf50;
+  transition: width 0.4s ease-in-out;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+/* ===== Back button (if you ever re-add) ===== */
+.back-btn {
+  background-color: transparent;
+  border: none;
+  color: #1375de;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  transition: color 0.2s ease;
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.back-btn:hover {
+  color: #0d5bb5;
+  text-decoration: underline;
 }
